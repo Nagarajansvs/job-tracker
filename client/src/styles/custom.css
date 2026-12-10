@@ -1,0 +1,61 @@
+/* Small custom touches on top of Bootstrap 5. */
+
+body {
+  background-color: #f5f7fb;
+}
+
+/* Login / register background */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef4ff 0%, #f5f7fb 50%, #eefaf4 100%);
+}
+
+/* White border around the logo on the blue navbar */
+.brand-logo {
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Dashboard stat cards lift slightly on hover */
+.stat-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stat-card:hover,
+.stat-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Status pill: fixed min width so the table column lines up */
+.status-badge {
+  min-width: 78px;
+  font-weight: 500;
+}
+
+/* Colored dot in the dashboard legend */
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* One-line notes preview under the company name in the table */
+.notes-preview {
+  max-width: 260px;
+}
+
+/* Notes on mobile cards: show at most 2 lines */
+.notes-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Lets text-truncate work inside flex items */
+.min-w-0 {
+  min-width: 0;
+}
