@@ -8,7 +8,8 @@ export const tokenStorage = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
-const API_URL = import.meta.env.VITE_API_URL;
+// Remove any trailing slash so ".../" + "/api" doesn't become "...//api".
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
 if (!API_URL) {
   console.error('VITE_API_URL is not set. Add it to client/.env and restart `npm run dev`.');
 }

@@ -1,19 +1,72 @@
-/* Small custom touches on top of Bootstrap 5. */
+/* Small custom touches on top of Bootstrap 5.
+   Colors are CSS variables so light and dark mode each get their own values.
+   Dark mode = <html data-bs-theme="dark">, toggled by ThemeToggle. */
+
+:root,
+[data-bs-theme='light'] {
+  --jt-page-bg: #f5f7fb;
+  --jt-auth-bg: linear-gradient(135deg, #eef4ff 0%, #f5f7fb 50%, #eefaf4 100%);
+  --jt-navbar-bg: #0d6efd;
+  --jt-table-head-bg: #f1f3f7;
+  --jt-hover-shadow: rgba(0, 0, 0, 0.08);
+}
+
+[data-bs-theme='dark'] {
+  --jt-page-bg: #0f1218;
+  --jt-auth-bg: linear-gradient(135deg, #111827 0%, #0f1218 50%, #0d1a16 100%);
+  --jt-navbar-bg: #161b26;
+  --jt-table-head-bg: #1c2230;
+  --jt-hover-shadow: rgba(0, 0, 0, 0.5);
+
+  /* Slightly lighter cards than the page, so they stand out */
+  --bs-body-bg: #171c26;
+  --bs-tertiary-bg: #1c2230;
+  --bs-border-color: #2a3242;
+}
 
 body {
-  background-color: #f5f7fb;
+  background-color: var(--jt-page-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Login / register background */
 .auth-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef4ff 0%, #f5f7fb 50%, #eefaf4 100%);
+  background: var(--jt-auth-bg);
 }
 
-/* White border around the logo on the blue navbar */
+/* Navbar: blue in light mode, dark slate in dark mode */
+.navbar.bg-primary {
+  background-color: var(--jt-navbar-bg) !important;
+}
+[data-bs-theme='dark'] .navbar {
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* White border around the logo on the navbar */
 .brand-logo {
   border-radius: 7px;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Light/dark toggle: round icon button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Job table header row */
+.table-head th {
+  background-color: var(--jt-table-head-bg);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--bs-secondary-color);
 }
 
 /* Dashboard stat cards lift slightly on hover */
@@ -23,7 +76,7 @@ body {
 .stat-card:hover,
 .stat-card:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 0.5rem 1rem var(--jt-hover-shadow) !important;
 }
 
 /* Status pill: fixed min width so the table column lines up */
@@ -58,4 +111,10 @@ body {
 /* Lets text-truncate work inside flex items */
 .min-w-0 {
   min-width: 0;
+}
+
+/* Date pickers: make the calendar icon visible on dark backgrounds */
+[data-bs-theme='dark'] input[type='date'],
+[data-bs-theme='dark'] input[type='datetime-local'] {
+  color-scheme: dark;
 }

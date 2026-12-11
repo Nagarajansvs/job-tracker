@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import useAuth from '../hooks/useAuth.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 // Top bar for logged-in pages. The mobile menu open/close is React state,
 // so we don't need Bootstrap's JavaScript.
@@ -46,6 +47,7 @@ export default function Navbar() {
             <span className="text-white-50 small text-truncate" style={{ maxWidth: 200 }} title={user?.email}>
               Hi, {user?.name}
             </span>
+            <ThemeToggle variant="outline-light" />
             <button type="button" className="btn btn-outline-light btn-sm" onClick={handleLogout}>Log out</button>
           </div>
         </div>

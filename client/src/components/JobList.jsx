@@ -10,7 +10,7 @@ export default function JobList({ jobs, onDelete }) {
       <div className="card border-0 shadow-sm d-none d-md-block">
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+            <thead className="table-head">
               <tr>
                 <th scope="col">Company</th>
                 <th scope="col">Role</th>

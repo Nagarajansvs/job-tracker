@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Track your job applications, interviews and offers in one place." />
     <title>Job Tracker</title>
+    <script>
+      // Set the theme before the page draws, so dark-mode users don't see a white flash.
+      // Uses the saved choice, or the device's light/dark setting the first time.
+      (function () {
+        var saved = localStorage.getItem('jt_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-bs-theme', saved || (prefersDark ? 'dark' : 'light'));
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

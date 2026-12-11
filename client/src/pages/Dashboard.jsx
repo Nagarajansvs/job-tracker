@@ -72,7 +72,7 @@ export default function Dashboard() {
           <div className="row g-3">
             <div className="col-lg-8">
               <div className="card border-0 shadow-sm h-100">
-                <div className="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <div className="card-header bg-body border-0 pt-3 d-flex justify-content-between align-items-center">
                   <h2 className="h6 mb-0">Upcoming interviews</h2>
                   <Link to="/jobs?status=interview&sort=interviewDate" className="small">View all</Link>
                 </div>
